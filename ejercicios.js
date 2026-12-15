@@ -11,7 +11,11 @@
  * Ejemplo: sumarCarrito([{ nombre: 'Lápiz', precio: 1000, cantidad: 3 }]) → 3000
  */
 function sumarCarrito(items) {
-  // Tu código aquí
+  let total = 0
+  for (const item of items) {
+    total += item.precio * item.cantidad
+  }
+  return total
 }
 
 /**
