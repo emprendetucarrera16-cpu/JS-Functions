@@ -48,7 +48,14 @@ function contarVocales(texto) {
  * Ejemplo: esPalindromo('Anita lava la tina') → true
  */
 function esPalindromo(texto) {
-  // Tu código aquí
+  const limpio = texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, '')
+
+  const invertido = limpio.split('').reverse().join('')
+  return limpio === invertido
 }
 
 /**
