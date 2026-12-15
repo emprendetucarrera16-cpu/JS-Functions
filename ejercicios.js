@@ -41,6 +41,7 @@ function contarVocales(texto) {
   return contador
 }
 
+
 /**
  * 3. ¿Es palíndromo?
  * Devuelve true si el texto se lee igual al derecho y al revés, ignorando espacios,
@@ -48,6 +49,7 @@ function contarVocales(texto) {
  * Ejemplo: esPalindromo('Anita lava la tina') → true
  */
 function esPalindromo(texto) {
+
   const limpio = texto
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -56,6 +58,7 @@ function esPalindromo(texto) {
 
   const invertido = limpio.split('').reverse().join('')
   return limpio === invertido
+
 }
 
 /**
@@ -77,7 +80,6 @@ function agruparPorTipo(equipos) {
   }
   return resultado
 }
-
 /**
  * 5. Validar un correo.
  * Devuelve true si el correo tiene esta forma: texto sin espacios, una sola @,
@@ -85,7 +87,25 @@ function agruparPorTipo(equipos) {
  * Ejemplos: validarCorreo('ana@empresa.co') → true · validarCorreo('ana@empresa') → false
  */
 function validarCorreo(correo) {
-  // Tu código aquí
+  if (typeof correo !== 'string' || correo.length === 0) {
+    return false
+  }
+  if (/\s/.test(correo)) {
+    return false
+  }
+  const partes = correo.split('@')
+  if (partes.length !== 2) {
+    return false
+  }
+  const [usuario, dominio] = partes
+  if (usuario.length === 0 || dominio.length === 0) {
+    return false
+  }
+  if (!dominio.includes('.') || dominio.startsWith('.') || dominio.endsWith('.') || dominio.includes('..')) {
+    return false
+  }
+
+  return true
 }
 
 module.exports = { sumarCarrito, contarVocales, esPalindromo, agruparPorTipo, validarCorreo }
