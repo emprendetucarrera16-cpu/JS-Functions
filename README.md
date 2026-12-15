@@ -1,22 +1,35 @@
-# Prueba de JavaScript — Practicante de desarrollo de software
+# Prueba de JavaScript — 5 funciones
 
-Prueba del proceso de selección del área de Tecnología (DTI) de Emprende Tu Carrera.
+Solución de las 5 funciones propuestas en la prueba técnica de JavaScript para practicante de desarrollo de software (DTI, Emprende Tu Carrera).
 
-## Cómo presentarla
+## Cómo ejecutar las pruebas
 
-1. Presiona **Use this template → Create a new repository** y crea el repositorio en tu cuenta de GitHub (público).
-2. Completa las 5 funciones de `ejercicios.js`. No cambies sus nombres ni el archivo de pruebas.
-3. Pruébalo en tu computador con `node --test` (Node.js 18 o superior, no hay que instalar nada).
-4. Sube tus cambios con commits pequeños y claros (por ejemplo, uno por ejercicio).
-5. Reemplaza este README por uno tuyo: cómo resolviste cada ejercicio y qué aprendiste.
-6. Entrega el enlace de tu repositorio y tu bitácora en el portal de candidatos.
+Requiere Node.js 18 o superior (sin dependencias externas):
 
-Al subir tus cambios, GitHub Actions corre las pruebas automáticamente (pestaña **Actions**).
+```bash
+node --test
+```
 
-## Qué evaluamos
+## Cómo resolví cada ejercicio
 
-- Que las pruebas pasen.
-- Que la lógica sea clara y el código se pueda leer (nombres, orden, sin repetir).
-- Que entregues a tiempo y con un README propio.
+1. **`sumarCarrito(items)`**  
+   Usé una variable acumuladora `total = 0` y un ciclo `for...of` para recorrer cada producto sumando `item.precio * item.cantidad`. Si la lista viene vacía, el ciclo no se ejecuta y devuelve `0`.
 
-Puedes usar IA, pero cuéntalo en la bitácora: qué le pediste, qué te entregó y qué corregiste. En una siguiente etapa te pediremos que expliques tu código.
+2. **`contarVocales(texto)`**  
+   Limpié el texto usando `.normalize('NFD')` para separar las letras de sus tildes, `.replace(/[\u0300-\u036f]/g, '')` para eliminarlas y `.toLowerCase()` para trabajar todo en minúsculas. Luego recorrí cada carácter contando los que están en `'aeiou'`.
+
+3. **`esPalindromo(texto)`**  
+   Apliqué la misma limpieza de tildes y minúsculas, eliminé los espacios con `.replace(/\s+/g, '')` y comparé el texto limpio contra su versión invertida (`split('').reverse().join('')`).
+
+4. **`agruparPorTipo(equipos)`**  
+   Creé un objeto vacío `resultado` y recorrí la lista de equipos. Cuando un `tipo` aparece por primera vez lo inicializo con un arreglo vacío `[]`, y luego agrego el `nombre` con `.push()` para mantener el orden de llegada.
+
+5. **`validarCorreo(correo)`**  
+   Apliqué validaciones paso a paso (salidas tempranas): comprobar que sea un texto no vacío, sin espacios, dividido en exactamente 2 partes al separar por `@`, con usuario y dominio no vacíos, y con un punto bien ubicado en el dominio.
+
+## Qué aprendí
+
+- Cómo funcionan los parámetros en JavaScript y cómo las pruebas automáticas (`node --test`) llaman a cada función con distintos datos de entrada.
+- El uso de `.normalize('NFD')` junto con `.replace()` para limpiar tildes en español sin escribir condicionales largos.
+- A estructurar validaciones paso a paso con salidas tempranas (`return false`) para que el código sea más fácil de leer y depurar.
+- A trabajar con commits pequeños y claros por cada ejercicio y validar errores de sintaxis y nombres de propiedades (`length`, `join`, etc.).
